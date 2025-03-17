@@ -1,0 +1,43 @@
+import mysql.connector
+
+def save_to_db(school_obj):
+    try:
+        conn = mysql.connector.connect(
+            host="localhost",
+            user="root",
+            password="your_password",
+            database="school_db"
+        )
+        cursor = conn.cursor()
+        query = "INSERT INTO student (firstname, lastname, studentnumber, mathnumber) VALUES (%s, %s, %s, %s)"
+        values = (school_obj.firstname, school_obj.lastname, school_obj.studentnumber, school_obj.mathnumber)
+        cursor.execute(query, values)
+        conn.commit()
+        print("✅ داده با موفقیت ذخیره شد!")
+    except mysql.connector.Error as err:
+        print(f"❌ خطا: {err}")
+    finally:
+        cursor.close()
+        conn.close()
+
+
+def get_all_students():
+    try:
+        conn = mysql.connector.connect(
+            host="localhost",
+            user="root",
+            password="root",
+            database="school"
+        )
+        cursor = conn.cursor()
+        query = "SELECT * FROM student"
+        cursor.execute(query)
+        rows = cursor.fetchall()
+        print("🎓 لیست دانش‌آموزها:")
+        for row in rows:
+            print(f"ID: {row[0]} | {row[1]} {row[2]} | Student No: {row[3]} | Math: {row[4]}")
+    except mysql.connector.Error as err:
+        print(f"❌ خطا: {err}")
+    finally:
+        cursor.close()
+        conn.close()
